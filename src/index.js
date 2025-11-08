@@ -1,18 +1,18 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 
-import UserQuizPage from './UserQuizPage';
+import { BrowserRouter } from "react-router-dom";
+import { NavBar, Footer } from "frontend";
 
-import NavBar from './NavBar';
-import Footer from './Footer';
-
+import UserQuizPage from './components/UserQuiz';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <NavBar />
-    <UserQuizPage />
-    <Footer />
+    <BrowserRouter>
+      <NavBar />
+      <UserQuizPage />
+      <Footer />
+    </BrowserRouter>
   </React.StrictMode>
 );
-
