@@ -10,7 +10,7 @@ import { addInsightsSection } from "../report/sections/insightsSection.js";
 import { addFooterSection } from "../report/sections/footerSection.js";
 
 /**
- * Builds and downloads the full Zerodha AI Session Report.
+ * Builds and downloads the full Stocksy AI Session Report.
  *
  * @param {Object} userInfo - { name, age, profession, maritalStatus }
  * @param {Array} conversation - [{role, content}, ...]
@@ -33,7 +33,7 @@ export default async function generateSessionReport(
     // 1️⃣ Header
     y = addHeaderSection(
       doc,
-      "Zerodha AI Investment Summary",
+      "Stocksy AI Investment Summary",
       `Generated on ${new Date().toLocaleDateString()}`
     );
 
@@ -56,7 +56,7 @@ export default async function generateSessionReport(
     y = addFooterSection(doc, y);
 
     // 💾 Save the PDF
-    const fileName = `Zerodha_Report_${userInfo?.name || "User"}.pdf`;
+    const fileName = `Stocksy_Report_${userInfo?.name || "User"}.pdf`;
     doc.save(fileName);
 
     console.log(`✅ Report generated successfully: ${fileName}`);

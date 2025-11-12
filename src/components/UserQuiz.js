@@ -110,7 +110,7 @@ export default function UserQuiz({ onSubmit }) {
 
       <div className="header">
         <div className="icon">{q.icon}</div>
-        <h1 className="title">Welcome to Zerodha AI</h1>
+        <h1 className="title">Welcome to Stocksy AI</h1>
         <p className="subtitle">
           Question {step + 1} of {questions.length}
         </p>

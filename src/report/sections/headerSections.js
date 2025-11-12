@@ -2,16 +2,16 @@
 import { colors } from "../../utils/pdfStyles";
 
 /**
- * Draws the Zerodha-branded header section.
+ * Draws the Stocksy-branded header section.
  * @param {jsPDF} doc - The jsPDF instance.
- * @param {string} title - The report title (default: "Zerodha AI Investment Summary").
+ * @param {string} title - The report title (default: "Stocky AI Investment Summary").
  * @param {string} subtitle - Optional subtitle.
  * @returns {number} y - The Y position after header (for next section).
  */
-export function addHeaderSection(doc, title = "Zerodha AI Investment Summary", subtitle = "") {
+export function addHeaderSection(doc, title = "Stocky AI Investment Summary", subtitle = "") {
   const margin = 20;
 
-  // 🟦 Zerodha Blue Header Bar
+  // 🟦 Stocksy Blue Header Bar
   doc.setFillColor(...colors.primary);
   doc.rect(0, 0, 210, 25, "F");
 

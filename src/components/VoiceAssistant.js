@@ -21,7 +21,7 @@ export default function VoiceAssistant({ userInfo }) {
 
   // 🎙️ Alex introduces himself once when component mounts
   useEffect(() => {
-    const intro = `Hello ${name || "there"}, I’m Alex, your Zerodha voice assistant. 
+    const intro = `Hello ${name || "there"}, I’m Alex, your Stocksy AI voice assistant. 
     Since you're a ${age || "young"}-year-old ${profession || "investor"}, 
     how can I help you get closer to your financial goals today?`;
     setResponse(intro);
@@ -105,7 +105,7 @@ export default function VoiceAssistant({ userInfo }) {
             messages: [
               {
                 role: "system",
-                content: `You are Alex, a friendly financial advisor for Zerodha.
+                content: `You are Alex, a friendly financial advisor for Stocksy AI.
                 You’re speaking with ${name || "a user"}, ${age || "N/A"} years old, 
                 currently ${maritalStatus || "single"}, and a ${profession || "professional"}.
                 Be warm, professional, and end every answer with a guiding question.`,
@@ -169,7 +169,7 @@ export default function VoiceAssistant({ userInfo }) {
         }}
       >
         <h2>📄 Session Ended</h2>
-        <p>Click below to download your personalized Zerodha consultation report.</p>
+        <p>Click below to download your personalized Stocksy AI consultation report.</p>
 
         <button
           onClick={handleDownloadReport}
@@ -200,7 +200,7 @@ export default function VoiceAssistant({ userInfo }) {
         marginTop: 80,
       }}
     >
-      <h1>🎙️ Alex — Your Zerodha AI Voice Assistant</h1>
+      <h1>🎙️ Alex — Your Stocksy AI Voice Assistant</h1>
 
       <div style={{ margin: "20px 0" }}>
         <button
@@ -254,10 +254,6 @@ export default function VoiceAssistant({ userInfo }) {
         <h3>🤖 Alex replied:</h3>
         <p>{response || "..."}</p>
       </div>
-
-      <p style={{ fontSize: 12, opacity: 0.6 }}>
-        (Alex is powered by Groq + Web Speech API — no paid key needed 🎉)
-      </p>
     </div>
   );
 }

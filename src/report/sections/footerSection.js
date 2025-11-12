@@ -48,7 +48,7 @@ export function addFooterSection(doc, startY = 40, margin = 20) {
   doc.setFont("helvetica", "italic");
   doc.setFontSize(fonts.small + 1);
   doc.setTextColor(...colors.primary);
-  doc.text("Powered by Alex — Zerodha AI Financial Assistant", margin, (y += 6));
+  doc.text("Powered by Alex — Stocksy AI Financial Assistant", margin, (y += 6));
 
   // 🏦 Optional: Placeholder for logo (future)
   // Uncomment when you have a logo base64:

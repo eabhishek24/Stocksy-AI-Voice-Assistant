@@ -3,7 +3,7 @@ import { colors, fonts } from "../../utils/pdfStyles";
 import { checkPageBreak } from "../../utils/pdfStyles";
 
 /**
- * Adds Emotional Analysis section to the Zerodha report.
+ * Adds Emotional Analysis section to the Stocksy report.
  * Displays detected emotion and confidence percentage.
  *
  * @param {jsPDF} doc - jsPDF instance
