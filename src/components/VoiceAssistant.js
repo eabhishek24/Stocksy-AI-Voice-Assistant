@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import generateSessionReport from "../report/sessionReport";
-import CameraAnalyzer, { captureUserPhoto } from "./cameraAnalyser"
+import CameraAnalyzer, { captureUserPhoto } from "./cameraAnalyser";
+import "./VoiceAssistant.css";
 
 export default function VoiceAssistant({ userInfo }) {
   const [listening, setListening] = useState(false);
@@ -8,15 +9,20 @@ export default function VoiceAssistant({ userInfo }) {
   const [response, setResponse] = useState("");
   const [conversation, setConversation] = useState([]);
   const [sessionEnded, setSessionEnded] = useState(false);
-  const [emotionData, setEmotionData] = useState({ emotion: "neutral", confidence: 0 });
+  const [emotionData, setEmotionData] = useState({
+    emotion: "neutral",
+    confidence: 0,
+  });
   const [userPhoto, setUserPhoto] = useState(null);
-  const cameraRef = useRef(null);
+  const [loading, setLoading] = useState(false);
 
+  const cameraRef = useRef(null);
   const recognitionRef = useRef(null);
   const SpeechRecognition =
     window.SpeechRecognition || window.webkitSpeechRecognition;
 
-  const GROQ_API_KEY = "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";
+  const GROQ_API_KEY =
+    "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";
   const { name, age, profession, maritalStatus } = userInfo || {};
 
   // 🎙️ Alex introduces himself once when component mounts
@@ -136,123 +142,128 @@ export default function VoiceAssistant({ userInfo }) {
 
   // 📞 End session + generate PDF
   const endSession = () => {
-  stopListening();
+    stopListening();
 
-  const includePhoto = window.confirm("Would you like to include your photo in the report?");
-  if (includePhoto) {
-    const photo = captureUserPhoto(cameraRef);
-    setUserPhoto(photo);
-  }
+    const includePhoto = window.confirm(
+      "Would you like to include your photo in the report?"
+    );
+    if (includePhoto) {
+      const photo = captureUserPhoto(cameraRef);
+      setUserPhoto(photo);
+    }
 
-  setSessionEnded(true);
-  speak(`Thank you ${name || "Sir"}. It was great assisting you today. I've prepared a summary of our session.`);
-};
-
-
-  const [loading, setLoading] = useState(false);
+    setSessionEnded(true);
+    speak(
+      `Thank you ${name || "Sir"}. It was great assisting you today. I've prepared a summary of our session.`
+    );
+  };
 
   const handleDownloadReport = async () => {
-  setLoading(true);
-  await generateSessionReport(userInfo, conversation, emotionData,userPhoto);
-  setLoading(false);
-};
-
+    setLoading(true);
+    await generateSessionReport(userInfo, conversation, emotionData, userPhoto);
+    setLoading(false);
+  };
 
   // 🎬 Ended session screen
   if (sessionEnded) {
     return (
-      <div
-        style={{
-          fontFamily: "system-ui",
-          textAlign: "center",
-          marginTop: 100,
-        }}
-      >
-        <h2>📄 Session Ended</h2>
-        <p>Click below to download your personalized Stocksy AI consultation report.</p>
+      <div className="voice-assistant-page">
+        <div className="va-glass-card va-session-ended">
+          <div className="va-logo-badge" aria-hidden="true">
+            <span>Stocksy AI</span>
+          </div>
 
-        <button
-          onClick={handleDownloadReport}
-          disabled={loading}
-          style={{
-            marginTop: 20,
-            padding: "10px 25px",
-            borderRadius: "8px",
-            border: "none",
-            backgroundColor: loading ? "#94a3b8" : "#2563eb",
-            color: "white",
-            fontSize: "16px",
-            cursor: loading ? "not-allowed" : "pointer",
-          }}
-        >
-        {loading ? "Generating Report..." : "Download Report"}
-        </button>
+          <div className="va-header">
+            <p className="va-tagline">Voice Consultation Wrapped</p>
+            <h2 className="va-title">Session Ended</h2>
+            <p className="va-subtitle">
+              Download your personalized Stocksy AI consultation report to revisit
+              Alex’s guidance anytime.
+            </p>
+          </div>
+
+          <button
+            onClick={handleDownloadReport}
+            disabled={loading}
+            className={`va-button va-button--primary va-button--wide ${
+              loading ? "va-button--disabled" : ""
+            }`}
+          >
+            {loading ? "Generating Report..." : "Download Report"}
+          </button>
+        </div>
       </div>
     );
   }
 
   // 🎤 Active session UI
   return (
-    <div
-      style={{
-        fontFamily: "system-ui",
-        textAlign: "center",
-        marginTop: 80,
-      }}
-    >
-      <h1>🎙️ Alex — Your Stocksy AI Voice Assistant</h1>
-
-      <div style={{ margin: "20px 0" }}>
-        <button
-          onClick={listening ? stopListening : startListening}
-          style={{
-            padding: "10px 25px",
-            borderRadius: "8px",
-            border: "none",
-            backgroundColor: listening ? "crimson" : "#4caf50",
-            color: "white",
-            fontSize: "16px",
-            cursor: "pointer",
-            marginRight: "10px",
-          }}
-        >
-          {listening ? "Stop Listening" : "Talk to Alex"}
-        </button>
-        
-        <button
-          onClick={endSession}
-          style={{
-            padding: "10px 25px",
-            borderRadius: "8px",
-            border: "none",
-            backgroundColor: "#2563eb",
-            color: "white",
-            fontSize: "16px",
-            cursor: "pointer",
-          }}
-        >
-          End Call
-        </button>
-      </div>
-
-      <CameraAnalyzer webcamRef={cameraRef} onEmotionData={(data) => setEmotionData(data)} />
-
+    <div className="voice-assistant-page">
       <div
-        style={{
-          marginTop: "40px",
-          textAlign: "left",
-          maxWidth: "600px",
-          margin: "40px auto",
-          border: "1px solid #ccc",
-          borderRadius: "12px",
-          padding: "20px",
-          background: "#f9f9f9",
-        }}
+        className="va-glass-card"
+        role="region"
+        aria-label="Stocksy AI Voice Assistant session"
       >
-        <h3>🗣️ You said:</h3>
-        <p>{transcript || "..."}</p>
-        <h3>🤖 Alex replied:</h3>
-        <p>{response || "..."}</p>
+        <div className="va-logo-badge" aria-hidden="true">
+          <span>Stocksy AI</span>
+        </div>
+
+        <header className="va-header">
+          <p className="va-tagline">Welcome to Stocksy AI</p>
+          <h1 className="va-title">Alex — Your Voice Assistant</h1>
+          <p className="va-subtitle">
+            Engage in a conversational financial coaching session, powered by live
+            sentiment and personalized insights.
+          </p>
+        </header>
+
+        <div className="va-control-panel">
+          <button
+            onClick={listening ? stopListening : startListening}
+            className={`va-button ${
+              listening ? "va-button--listening" : "va-button--primary"
+            }`}
+          >
+            {listening ? "Stop Listening" : "Talk to Alex"}
+          </button>
+
+          <button
+            onClick={endSession}
+            className="va-button va-button--outline"
+          >
+            End Call
+          </button>
+        </div>
+
+        <div className="va-layout">
+          <div className="va-camera-card">
+            <h3 className="va-section-title">Live Emotion Tracking</h3>
+            <CameraAnalyzer
+              webcamRef={cameraRef}
+              onEmotionData={(data) => setEmotionData(data)}
+            />
+            <div className="va-emotion-chip">
+              <span className="va-chip-label">Mood</span>
+              <span className="va-chip-value">
+                {emotionData.emotion} · {(emotionData.confidence * 100).toFixed(0)}%
+              </span>
+            </div>
+          </div>
+
+          <div className="va-chat-card">
+            <h3 className="va-section-title">Conversation Feed</h3>
+
+            <div className="va-chat-bubble va-chat-bubble--user">
+              <span className="va-chat-label">You said</span>
+              <p className="va-chat-text">{transcript || "..."}</p>
+            </div>
+
+            <div className="va-chat-bubble va-chat-bubble--assistant">
+              <span className="va-chat-label">Alex replied</span>
+              <p className="va-chat-text">{response || "..."}</p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -1,0 +1,299 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+.voice-assistant-page {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 16px;
+  font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #1d1633;
+}
+
+.voice-assistant-page::before,
+.voice-assistant-page::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.6;
+  z-index: -1;
+}
+
+.voice-assistant-page::before {
+  width: 420px;
+  height: 420px;
+  top: -120px;
+  right: -80px;
+  background: radial-gradient(circle, #c7b8ff 0%, rgba(199, 184, 255, 0) 70%);
+}
+
+.voice-assistant-page::after {
+  width: 380px;
+  height: 380px;
+  bottom: -140px;
+  left: -60px;
+  background: radial-gradient(circle, #ffd0f1 0%, rgba(255, 208, 241, 0) 70%);
+}
+
+.va-glass-card {
+  width: 100%;
+  max-width: 1040px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 32px;
+  padding: 48px clamp(24px, 6vw, 56px);
+  box-shadow: 0 35px 80px rgba(93, 80, 185, 0.25);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  position: relative;
+  overflow: hidden;
+}
+
+.va-glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(123, 97, 255, 0.12), rgba(255, 196, 250, 0.12));
+  pointer-events: none;
+}
+
+.va-session-ended {
+  max-width: 620px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  align-items: center;
+}
+
+.va-logo-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #6a4bff, #8b6fff);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 0 12px 30px rgba(122, 80, 255, 0.35);
+  margin-bottom: 32px;
+}
+
+.va-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.va-tagline {
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7066a7;
+  font-weight: 600;
+}
+
+.va-title {
+  font-size: clamp(32px, 5vw, 42px);
+  font-weight: 700;
+  color: #1d1633;
+}
+
+.va-subtitle {
+  color: #6b6491;
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.va-control-panel {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: clamp(32px, 6vw, 48px);
+}
+
+.va-button {
+  border: none;
+  border-radius: 999px;
+  padding: 14px 28px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+}
+
+.va-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0));
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.va-button:hover::after {
+  opacity: 1;
+}
+
+.va-button:hover:not(.va-button--disabled) {
+  transform: translateY(-2px);
+}
+
+.va-button--primary {
+  background: linear-gradient(135deg, #6f43ff, #a64bff);
+  box-shadow: 0 18px 35px rgba(119, 79, 255, 0.35);
+}
+
+.va-button--listening {
+  background: linear-gradient(135deg, #ec407a, #f27158);
+  box-shadow: 0 18px 35px rgba(238, 76, 107, 0.3);
+}
+
+.va-button--outline {
+  background: transparent;
+  border: 2px solid rgba(110, 89, 255, 0.35);
+  color: #6a4bff;
+}
+
+.va-button--outline:hover {
+  background: rgba(110, 89, 255, 0.1);
+  box-shadow: 0 10px 25px rgba(110, 89, 255, 0.2);
+}
+
+.va-button--wide {
+  width: min(100%, 320px);
+}
+
+.va-button--disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+  box-shadow: none;
+}
+
+.va-layout {
+  display: grid;
+  gap: clamp(24px, 4vw, 32px);
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  align-items: start;
+}
+
+.va-camera-card,
+.va-chat-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 24px;
+  padding: clamp(20px, 4vw, 28px);
+  border: 1px solid rgba(229, 228, 255, 0.7);
+  box-shadow: 0 18px 40px rgba(109, 91, 255, 0.12);
+}
+
+.va-section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #4b3d81;
+  margin-bottom: 18px;
+}
+
+.va-emotion-chip {
+  margin-top: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(138, 119, 255, 0.12);
+  color: #473084;
+  font-weight: 500;
+}
+
+.va-chip-label {
+  letter-spacing: 0.08em;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: rgba(71, 48, 132, 0.6);
+}
+
+.va-chip-value {
+  font-size: 14px;
+}
+
+.va-chat-bubble {
+  background: rgba(243, 240, 255, 0.8);
+  border-radius: 18px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(209, 204, 255, 0.6);
+  box-shadow: 0 15px 30px rgba(122, 97, 255, 0.15);
+}
+
+.va-chat-bubble:last-of-type {
+  margin-bottom: 0;
+}
+
+.va-chat-bubble--user {
+  background: rgba(246, 240, 255, 0.95);
+}
+
+.va-chat-bubble--assistant {
+  background: rgba(232, 245, 255, 0.95);
+}
+
+.va-chat-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(76, 61, 128, 0.7);
+  margin-bottom: 12px;
+}
+
+.va-chat-text {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #2f2a4d;
+  margin: 0;
+}
+
+@media (max-width: 700px) {
+  .voice-assistant-page {
+    padding: 32px 12px;
+  }
+
+  .va-glass-card {
+    padding: 32px 20px;
+    border-radius: 28px;
+  }
+
+  .va-control-panel {
+    flex-direction: column;
+  }
+
+  .va-button {
+    width: 100%;
+  }
+
+  .va-logo-badge {
+    margin-bottom: 24px;
+  }
+}
+
