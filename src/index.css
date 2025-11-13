@@ -16,11 +16,11 @@ body {
   align-items: center;
   justify-content: center;
   padding: 20px;
-  position: relative;
-  overflow: hidden;
+  /* position: relative;
+  overflow: hidden; */
 }
 
-body::before {
+/* body::before {
   content: "";
   position: fixed;
   inset: 0;
@@ -38,7 +38,7 @@ body::before {
   background-size: 140px 140px;
   mix-blend-mode: screen;
   z-index: -1;
-}
+} */
 
 .quiz-container {
   background: white;
