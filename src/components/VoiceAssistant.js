@@ -22,8 +22,7 @@ export default function VoiceAssistant({ userInfo }) {
   const SpeechRecognition =
     window.SpeechRecognition || window.webkitSpeechRecognition;
 
-  const GROQ_API_KEY =
-    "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";
+  const GROQ_API_KEY = process.env.REACT_APP_GROQ_API_KEY;
   const { name, age, profession, maritalStatus } = userInfo || {};
 
   // 🎙️ Alex introduces himself once when component mounts
@@ -105,7 +104,7 @@ export default function VoiceAssistant({ userInfo }) {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${GROQ_API_KEY}`,
+            Authorization: `Bearer ${GROQ_API_KEY || ''}`, // Add fallback
           },
           body: JSON.stringify({
             model: "llama-3.1-8b-instant",
